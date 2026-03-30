@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+ "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+	<string>com.doorlay.server-sync</string>
+
+	<key>WorkingDirectory</key>
+	<string>/Users/doorlay/Projects/server-sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+		<string>/Users/doorlay/bin/server-sync</string>
+</array>
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Every hour (from time of load) -->
+    <key>StartInterval</key>
+    <integer>3600</integer>
+
+    <key>StandardOutPath</key>
+	<string>/Users/doorlay/Library/Logs/server-sync.out.log</string>
+
+    <key>StandardErrorPath</key>
+	<string>/Users/doorlay/Library/Logs/server-sync.err.log</string>
+  </dict>
+</plist>
