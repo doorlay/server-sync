@@ -11,7 +11,7 @@ if [[ -z "${REPO_ROOT}" ]]; then
   exit 1
 fi
 
-SRC="${REPO_ROOT}/client/launchd-config"
+SRC="${REPO_ROOT}/launchd-config"
 DST_DIR="${HOME}/Library/LaunchAgents"
 DST="${DST_DIR}/${LABEL}.plist"
 
