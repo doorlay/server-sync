@@ -29,8 +29,8 @@ const (
 func main() {
 	loadEnv(EnvFile)
 
-	if !isServerReachable(fmt.Sprintf("%s:22", RemoteIP)) {
-		log.Printf("Server %s is not reachable on port 22, skipping backup", RemoteIP)
+	if !waitForServer(fmt.Sprintf("%s:22", RemoteIP), 5, time.Minute) {
+		log.Printf("Server %s is not reachable on port 22 after retries, skipping backup", RemoteIP)
 		return
 	}
 
@@ -163,14 +163,17 @@ func acquireLock(path string) (*os.File, error) {
 	return file, nil
 }
 
-func isServerReachable(address string) bool {
-	timeout := 2 * time.Second
-	conn, err := net.DialTimeout("tcp", address, timeout)
-	if err != nil {
-		return false
+func waitForServer(address string, maxRetries int, retryInterval time.Duration) bool {
+	for attempt := range maxRetries {
+		conn, err := net.DialTimeout("tcp", address, 2*time.Second)
+		if err == nil {
+			conn.Close()
+			return true
+		}
+		log.Printf("Server %s not reachable (attempt %d/%d), retrying in %s", address, attempt+1, maxRetries, retryInterval)
+		time.Sleep(retryInterval)
 	}
-	conn.Close()
-	return true
+	return false
 }
 
 func notify(msg string) {
