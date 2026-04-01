@@ -97,10 +97,10 @@ func main() {
 	}
 
 	if len(failures) > 0 {
-		notify(fmt.Sprintf("Backup completed with %d error(s):\n%s", len(failures), strings.Join(failures, "\n")))
+		notify(fmt.Sprintf("server-sync: backup completed with %d error(s):\n%s", len(failures), strings.Join(failures, "\n")))
 	} else {
 		log.Printf("All %d backup(s) completed successfully", len(jobs))
-		notify(fmt.Sprintf("All %d backup(s) completed successfully", len(jobs)))
+		notify(fmt.Sprintf("server-sync: all %d backup(s) completed successfully.", len(jobs)))
 	}
 }
 
@@ -181,6 +181,9 @@ func notify(msg string) {
 	if NtfyURL == "" || ntfyTopic == "" {
 		return
 	}
+	pst, _ := time.LoadLocation("America/Los_Angeles")
+	timestamp := time.Now().In(pst).Format(time.RFC3339)
+	msg = fmt.Sprintf("[%s] %s", timestamp, msg)
 	url := fmt.Sprintf("%s/%s", NtfyURL, ntfyTopic)
 	resp, err := http.Post(url, "text/plain", strings.NewReader(msg))
 	if err != nil {
